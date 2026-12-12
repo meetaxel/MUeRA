@@ -84,8 +84,8 @@ this source they show a "not included" message.
 
 - `npm test` runs the Vitest unit and component suite (jsdom + Testing Library).
 - `npm run lint` runs ESLint; `npx tsc --noEmit` type-checks without building.
-- GitHub Actions (`.github/workflows/ci.yml`) runs install, type-check, lint and
-  tests on every push and pull request to `main`.
+- GitHub Actions (`.github/workflows/ci.yml`) runs install, type-check, lint,
+  tests and the production build on every push and pull request to `main`.
 
 ## Security and privacy
 
