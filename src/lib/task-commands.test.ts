@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { runTaskCommand, parseDate, parseTime, parseDuration, type Pending } from "./task-commands";
+import {
+  runTaskCommand,
+  parseDate,
+  parsePriority,
+  parseTime,
+  parseDuration,
+  type Pending,
+} from "./task-commands";
 import type { State, Task } from "./store";
 
 const TODAY = "2026-10-26"; // Monday
@@ -137,4 +144,39 @@ describe("task CRUD commands", () => {
   it("does not treat questions as commands", () => {
     expect(harness().run("What should I study today?")).toBeNull();
   });
+});
+
+describe("parsePriority", () => {
+  it.each([
+    ["high priority", "high"],
+    ["medium priority", "medium"],
+    ["low priority", "low"],
+  ])("reads the level from %s", (text, level) => {
+    expect(parsePriority(text)).toBe(level);
+  });
+
+  it.each([
+    ["Priority: LOW", "low"],
+    ["priority to high", "high"],
+    ["priority = medium", "medium"],
+    ["priority high", "high"],
+  ])("reads the level from %s", (text, level) => {
+    expect(parsePriority(text)).toBe(level);
+  });
+
+  it("ignores case", () => {
+    expect(parsePriority("HIGH PRIORITY")).toBe("high");
+    expect(parsePriority("Priority: Low")).toBe("low");
+  });
+
+  it("finds the level inside a longer instruction", () => {
+    expect(parsePriority("add finish physics report tomorrow at 5pm high priority")).toBe("high");
+  });
+
+  it.each(["priority", "priority:", "urgent priority", "no priority here", ""])(
+    "returns null when %s names no level",
+    (text) => {
+      expect(parsePriority(text)).toBeNull();
+    },
+  );
 });
