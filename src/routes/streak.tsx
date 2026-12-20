@@ -134,24 +134,30 @@ function StreakPage() {
 
       <section className="card-surface p-4">
         <h2 className="text-sm font-bold">Recent days</h2>
-        <ul className="mt-2 divide-y">
-          {recentDays(days, day, 7)
-            .slice()
-            .reverse()
-            .map((d) => (
-              <li key={d.date} className="flex items-center justify-between py-2 text-sm">
-                <span>
-                  {shortDate(d.date)}
-                  {d.date === day ? " · today" : ""}
-                </span>
-                <span className={d.minutes ? "font-semibold" : "text-muted-foreground"}>
-                  {d.sessions
-                    ? `${hours(d.minutes)} · ${d.sessions} session${d.sessions === 1 ? "" : "s"}`
-                    : "no session"}
-                </span>
-              </li>
-            ))}
-        </ul>
+        {days.length === 0 ? (
+          <p className="mt-2 text-sm text-muted-foreground">
+            Nothing to list yet. Your first finished session shows up here.
+          </p>
+        ) : (
+          <ul className="mt-2 divide-y">
+            {recentDays(days, day, 7)
+              .slice()
+              .reverse()
+              .map((d) => (
+                <li key={d.date} className="flex items-center justify-between py-2 text-sm">
+                  <span>
+                    {shortDate(d.date)}
+                    {d.date === day ? " · today" : ""}
+                  </span>
+                  <span className={d.minutes ? "font-semibold" : "text-muted-foreground"}>
+                    {d.sessions
+                      ? `${hours(d.minutes)} · ${d.sessions} session${d.sessions === 1 ? "" : "s"}`
+                      : "no session"}
+                  </span>
+                </li>
+              ))}
+          </ul>
+        )}
       </section>
     </div>
   );
