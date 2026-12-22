@@ -35,6 +35,8 @@ attendance, study planning and a PDF learning assistant in one installable web a
 - **AI study planner** - realistic study sessions from your deadlines, free time,
   subject difficulty and attendance (AI backend not included).
 - **Attendance calculator** - per-subject tracking against your target percentage.
+- **Study streak** - minutes studied each day, the run of consecutive days you are
+  on and your best run, counted from the study sessions you mark done.
 - **Learn (PDF assistant)** - summaries, revision notes, quizzes and flashcards from
   your own documents (AI backend not included). PDF text extraction runs locally in
   the browser.
@@ -62,10 +64,10 @@ attendance, study planning and a PDF learning assistant in one installable web a
 ```
 src/
   routes/        app screens (dashboard, calendar, scan, planner, learn,
-                 attendance, assistant, settings)
+                 attendance, streak, assistant, settings)
   components/    shared UI (app shell, auth gate, task/timetable bits, ui kit)
-  lib/           store, cloud sync, timetable/attendance logic, task commands,
-                 tests
+  lib/           store, cloud sync, timetable, attendance and streak logic,
+                 task commands, tests
 public/          PWA icons, manifest, service worker, robots
 ```
 
