@@ -63,8 +63,9 @@ export function AuthGate({ children }: { children: ReactNode }) {
           <p className="text-sm text-muted-foreground">
             Google authentication and private cloud storage are included in this project, but they
             need your Supabase project credentials. Add <code>VITE_SUPABASE_URL</code> and{" "}
-            <code>VITE_SUPABASE_ANON_KEY</code> to your deployment environment, then run the SQL in{" "}
-            <code>supabase/schema.sql</code>.
+            <code>VITE_SUPABASE_ANON_KEY</code> to your deployment environment, then create the
+            tables the app syncs to, listed in <code>src/lib/cloud-sync.ts</code>. The database
+            schema is not part of this snapshot.
           </p>
           <p className="text-sm">
             No user data is sent to a database until you configure your own Supabase project.
