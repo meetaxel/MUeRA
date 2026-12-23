@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   bestDay,
   currentStreak,
+  formatMinutes,
   longestStreak,
   minutesInLastDays,
   recentDays,
@@ -142,5 +143,24 @@ describe("bestDay", () => {
 
   it("is null when nothing was studied", () => {
     expect(bestDay([])).toBeNull();
+  });
+});
+
+describe("formatMinutes", () => {
+  it.each([
+    [0, "0m"],
+    [45, "45m"],
+    [59, "59m"],
+    [60, "1h"],
+    [90, "1h 30m"],
+    [125, "2h 5m"],
+    [1440, "24h"],
+  ])("formats %s minutes as %s", (minutes, label) => {
+    expect(formatMinutes(minutes)).toBe(label);
+  });
+
+  it("treats a negative or fractional value as a whole number of minutes", () => {
+    expect(formatMinutes(-30)).toBe("0m");
+    expect(formatMinutes(44.6)).toBe("45m");
   });
 });
