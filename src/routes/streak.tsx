@@ -4,6 +4,7 @@ import { useStore, today } from "@/lib/store";
 import {
   bestDay,
   currentStreak,
+  formatMinutes,
   longestStreak,
   minutesInLastDays,
   recentDays,
@@ -39,13 +40,6 @@ const shortDate = (date: string) =>
     month: "short",
     timeZone: "UTC",
   });
-
-const hours = (minutes: number) => {
-  const h = Math.floor(minutes / 60);
-  const m = minutes % 60;
-  if (!h) return `${m}m`;
-  return m ? `${h}h ${m}m` : `${h}h`;
-};
 
 function Stat({ value, name, note }: { value: string; name: string; note: string }) {
   return (
@@ -91,11 +85,11 @@ function StreakPage() {
           note="Your longest run so far."
         />
         <Stat
-          value={hours(week)}
+          value={formatMinutes(week)}
           name="Last 7 days"
           note={
             top
-              ? `Busiest day: ${shortDate(top.date)} at ${hours(top.minutes)}.`
+              ? `Busiest day: ${shortDate(top.date)} at ${formatMinutes(top.minutes)}.`
               : "No sessions yet."
           }
         />
@@ -105,7 +99,7 @@ function StreakPage() {
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-bold">Last 14 days</h2>
           <span className="text-xs text-muted-foreground">
-            {hours(minutesInLastDays(days, day, 14))} total
+            {formatMinutes(minutesInLastDays(days, day, 14))} total
           </span>
         </div>
         {days.length === 0 ? (
@@ -122,7 +116,7 @@ function StreakPage() {
                   <div
                     className={`w-full rounded-t ${d.date === day ? "bg-primary" : "bg-muted-foreground/40"}`}
                     style={{ height }}
-                    title={`${shortDate(d.date)}: ${d.minutes ? hours(d.minutes) : "nothing yet"}`}
+                    title={`${shortDate(d.date)}: ${d.minutes ? formatMinutes(d.minutes) : "nothing yet"}`}
                   />
                   <span className="text-[10px] text-muted-foreground">{label(d.date)}</span>
                 </div>
@@ -151,7 +145,7 @@ function StreakPage() {
                   </span>
                   <span className={d.minutes ? "font-semibold" : "text-muted-foreground"}>
                     {d.sessions
-                      ? `${hours(d.minutes)} · ${d.sessions} session${d.sessions === 1 ? "" : "s"}`
+                      ? `${formatMinutes(d.minutes)} · ${d.sessions} session${d.sessions === 1 ? "" : "s"}`
                       : "no session"}
                   </span>
                 </li>
