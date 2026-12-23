@@ -80,3 +80,12 @@ export function bestDay(days: StudyDay[]): StudyDay | null {
   for (const day of days) if (!best || day.minutes > best.minutes) best = day;
   return best;
 }
+
+/** Minutes as a short label: 45m, 1h, 1h 30m. Negative input counts as zero. */
+export function formatMinutes(minutes: number): string {
+  const total = Math.max(0, Math.round(minutes));
+  const h = Math.floor(total / 60);
+  const m = total % 60;
+  if (!h) return `${m}m`;
+  return m ? `${h}h ${m}m` : `${h}h`;
+}
