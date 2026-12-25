@@ -116,9 +116,13 @@ function StreakPage() {
                   <div
                     className={`w-full rounded-t ${d.date === day ? "bg-primary" : "bg-muted-foreground/40"}`}
                     style={{ height }}
+                    role="img"
+                    aria-label={`${shortDate(d.date)}: ${d.minutes ? formatMinutes(d.minutes) : "nothing studied"}`}
                     title={`${shortDate(d.date)}: ${d.minutes ? formatMinutes(d.minutes) : "nothing yet"}`}
                   />
-                  <span className="text-[10px] text-muted-foreground">{label(d.date)}</span>
+                  <span className="text-[10px] text-muted-foreground" aria-hidden="true">
+                    {label(d.date)}
+                  </span>
                 </div>
               );
             })}
