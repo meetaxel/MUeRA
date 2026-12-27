@@ -10,3 +10,6 @@
 - [x] AI: assistant retry, planner suggest/review/fallback, scanner timetable AI, learn retry, recovery plan
 - [ ] Keep existing design untouched: onboarding only as a small note inside the dashboard, reuse existing components
 
+# Study streak round
+- [x] Streak screen at `/streak`: daily minutes, current and best run, 14-day chart and recent days, built from finished study sessions
+- [ ] Navigation entry for the streak screen (sidebar and mobile dock), pending a design decision
