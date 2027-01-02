@@ -11,8 +11,11 @@ attendance, study planning and a PDF learning assistant in one installable web a
 > **Repository note.** This is a preservation snapshot recovered from the project's
 > hosting account on 14 Nov 2026.
 >
-> - The **frontend source** (`src/`, `public/`, configs) is the project state of
->   **25 Oct 2026** - the only editable frontend source stored on hosting.
+> - The **frontend source** (`src/`, `public/`, configs) started as the project state
+>   of **25 Oct 2026** - the only editable frontend source stored on hosting. Since
+>   recovery it has gained the study streak screen, regression tests for the
+>   attendance, streak and cloud sync logic, and small fixes, so the date above marks
+>   where the source started, not its current contents.
 > - The **AI backend is intentionally not included.** The PHP API and the
 >   server-side AI route (provider keys, prompts and rate limiting) were removed
 >   for this public snapshot. AI-powered screens in the UI say so instead of
